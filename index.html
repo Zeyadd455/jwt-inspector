@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JWT Inspector</title>
+<meta name="description" content="Decode a JSON Web Token, read its claims, verify its signature and see the mistakes that make tokens dangerous. Runs entirely in your browser." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M11 8h10M11 14h10M11 20h6' stroke='%23a78bfa' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='21' r='3' fill='none' stroke='%2338e0b0' stroke-width='2'/%3E%3C/svg%3E" />
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="site">
+  <div class="wrap head-row">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#141d33"/>
+        <path d="M11 8h10M11 14h10M11 20h6" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="24" cy="21" r="3" fill="none" stroke="#38e0b0" stroke-width="2"/>
+      </svg>
+      <span>JWT Inspector</span>
+    </div>
+    <button id="langBtn" class="ghost" type="button" aria-label="Switch language">العربية</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <h1 data-i18n="title">Look inside a JSON Web Token</h1>
+    <p class="lede" data-i18n="lede">Paste a token to decode its header and claims, check the signature against a key, and see which mistakes make it easy to abuse. Everything happens in this tab: nothing is sent anywhere.</p>
+  </section>
+
+  <section class="card">
+    <label for="token" data-i18n="tokenLabel">Token</label>
+    <textarea id="token" rows="5" spellcheck="false" autocomplete="off" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U"></textarea>
+    <div class="row">
+      <button id="inspectBtn" class="primary" type="button" data-i18n="inspect">Inspect</button>
+      <button id="sampleBtn" class="ghost" type="button" data-i18n="sample">Load a sample</button>
+      <button id="clearBtn" class="ghost" type="button" data-i18n="clear">Clear</button>
+      <span id="status" class="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2 data-i18n="headerHead">Header</h2>
+      <pre id="headerJson" class="code">—</pre>
+      <ul id="headerFacts" class="facts"></ul>
+    </section>
+    <section class="card">
+      <h2 data-i18n="payloadHead">Payload</h2>
+      <pre id="payloadJson" class="code">—</pre>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 data-i18n="claimsHead">Claims</h2>
+    <p class="hint" data-i18n="claimsHint">Registered claims first, then anything custom. A payload is signed, not encrypted: anyone holding the token can read every field.</p>
+    <table class="claims"><tbody id="claimsBody"></tbody></table>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="riskHead">What is wrong with it</h2>
+    <p class="hint" data-i18n="riskHint">Findings are ordered by how much damage the mistake allows, not by how common it is.</p>
+    <ul id="risks" class="risks"></ul>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="verifyHead">Verify the signature</h2>
+    <p class="hint" data-i18n="verifyHint">Paste the shared secret for HS256/384/512, or a PEM public key for RS/PS/ES algorithms. The check runs locally with WebCrypto.</p>
+    <div class="row">
+      <select id="keyType" aria-label="Key type">
+        <option value="hmac" data-i18n="keyHmac">Shared secret (HMAC)</option>
+        <option value="pem" data-i18n="keyPem">PEM public key</option>
+      </select>
+      <button id="verifyBtn" class="primary" type="button" data-i18n="verify">Verify</button>
+      <span id="verifyResult" class="status" aria-live="polite"></span>
+    </div>
+    <textarea id="key" rows="3" spellcheck="false" autocomplete="off" data-i18n-placeholder="keyPlaceholder" placeholder="your-256-bit-secret"></textarea>
+  </section>
+
+  <section class="card note">
+    <h2 data-i18n="privacyHead">Privacy</h2>
+    <p data-i18n="privacyBody">No backend, no analytics, no network requests. The token and the key you paste stay in this tab and vanish when you close it. Treat a real token like a password: it is a bearer credential, and anyone who copies it can usually use it.</p>
+  </section>
+</main>
+
+<footer class="wrap site-foot">
+  <p><span data-i18n="builtBy">Built by</span> <strong>Zeyad Mohamed</strong> · <a href="https://github.com/Zeyadd455/jwt-inspector" rel="noopener">source</a> · <span data-i18n="license">MIT licence</span></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
